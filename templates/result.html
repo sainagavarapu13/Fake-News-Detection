@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | Result{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="section-tag">Prediction Result</span>
+    <h1>News Analysis Result</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="result-card" id="result-placeholder">
+      <p>No result available yet. Please check a news article from the <a href="/check">Check News</a> page.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

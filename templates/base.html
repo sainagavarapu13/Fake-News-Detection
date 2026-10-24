@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FactCheck AI - AI-Powered Fake News Detection System" />
+    <title>{% block title %}FactCheck AI - AI-Powered Fake News Detection System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>FactCheck AI</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+          <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a>
+          <a href="/check" {% if request.path == '/check' %}aria-current="page"{% endif %}>Detect</a>
+          <a href="/history" {% if request.path == '/history' %}aria-current="page"{% endif %}>History</a>
+          <a href="/dashboard" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>Analytics</a>
+          <a href="/about">About</a>
+          {% if current_user %}
+          <a class="nav-profile" href="/profile" aria-label="Profile">{{ current_user.name[:1]|upper }}</a>
+          <a class="nav-user" data-authenticated="true" href="/profile">{{ current_user.name }}</a>
+          <form class="nav-logout" action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <button type="submit" aria-label="Log out">Log Out</button>
+          </form>
+          {% else %}
+          <a class="nav-auth-link" href="{{ url_for('login_page') }}" {% if request.path == '/login' %}aria-current="page"{% endif %}>Log In</a>
+          <a class="btn btn-primary nav-signup-link" href="{{ url_for('signup_page') }}">Sign Up</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-stack container" role="status">
+        {% for category, message in messages %}<p class="flash-message flash-{{ category }}">{{ message }}</p>{% endfor %}
+      </div>
+      {% endif %}
+        {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>FactCheck AI</h3>
+          <p>Machine Learning Based Fake News Classification</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/check">Check News</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Technology Stack</h4>
+          <ul>
+            <li>Python</li>
+            <li>Flask</li>
+            <li>NLTK</li>
+            <li>Scikit-learn</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Disclaimer</h4>
+          <p>Model predictions are statistical estimates and should not replace professional fact-checking.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 FactCheck AI</p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

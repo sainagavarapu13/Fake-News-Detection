@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | 404{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="panel error-panel">
+      <span class="section-tag">Error</span>
+      <h1>404</h1>
+      <p>{{ message or 'The page you are looking for does not exist.' }}</p>
+      <a class="btn btn-primary" href="/">Back to Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

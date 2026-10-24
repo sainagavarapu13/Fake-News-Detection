@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | Profile{% endblock %}
+{% block body_class %}profile-mode{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+  <aside class="profile-sidebar"><nav><a href="/dashboard">&#9638; Dashboard</a><a href="/check">&#9906; Check News</a><a href="/history">&#8635; History</a><a href="/dashboard">&#9636; Analytics</a><a href="/about">&#9432; About</a><a class="active" href="/profile">&#9787; Profile</a></nav><div class="profile-quote">“A more informed<br />world starts with you.”</div></aside>
+  <main class="profile-content">
+    <header class="profile-heading"><div><h1>Profile</h1><p>Manage your account details and view your activity.</p></div><button class="btn btn-primary" id="edit-profile-btn" type="button">&#9998; Edit Profile</button></header>
+    <section class="profile-banner"><div class="profile-avatar" aria-hidden="true"><span id="profile-avatar-initial">{{ current_user.name[:1]|upper if current_user else 'V' }}</span><img id="profile-avatar-image" alt="" hidden /></div><div class="profile-identity"><h2>{{ current_user.name if current_user else 'Vyshnavi' }}</h2><p>{{ current_user.email if current_user else 'vyshnavi@example.com' }}</p><span>&#9906; Kakinada, Andhra Pradesh</span><span>&#128197; FactCheck AI member</span><div class="profile-photo-controls"><label class="profile-photo-button" for="profile-photo-input">Change photo</label><input id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="profile-photo-help" /><button id="profile-photo-remove" class="profile-photo-remove" type="button" hidden>Remove photo</button><span id="profile-photo-help">JPG, PNG, or WebP, up to 5 MB. Saved in this browser.</span><p id="profile-photo-message" aria-live="polite"></p></div></div><blockquote>“Stay informed,<br />think critically,<br />make a better tomorrow.”</blockquote></section>
+    <section class="profile-summary"><article><span class="summary-icon blue">&#9633;</span><div><small>Total Checks</small><strong>{{ profile_stats.total_predictions }}</strong></div></article><article><span class="summary-icon green">&#10003;</span><div><small>Real News</small><strong>{{ profile_stats.real_predictions }}</strong></div><b>{{ '%.0f'|format((profile_stats.real_predictions / profile_stats.total_predictions * 100) if profile_stats.total_predictions else 0) }}%</b></article><article><span class="summary-icon red">&#10005;</span><div><small>Fake News</small><strong>{{ profile_stats.fake_predictions }}</strong></div><b>{{ '%.0f'|format((profile_stats.fake_predictions / profile_stats.total_predictions * 100) if profile_stats.total_predictions else 0) }}%</b></article><article><span class="summary-icon violet">&#9711;</span><div><small>Member Since</small><strong>Sep 1, 2026</strong></div></article></section>
+    <div class="profile-columns">
+      <section class="profile-card personal-card">
+        <h2>&#9818; Personal Information</h2>
+        <form id="profile-form" data-storage-key="{{ 'verifact-profile-user-' ~ current_user.id if current_user else 'verifact-profile' }}">
+          <label>Full Name<input id="profile-name" name="name" value="{{ current_user.name if current_user else 'Vyshnavi' }}" readonly required maxlength="80" /></label>
+          <label>Email Address<input id="profile-email" name="email" type="email" value="{{ current_user.email if current_user else 'vyshnavi@example.com' }}" readonly required maxlength="160" /></label>
+          <label>Location<input id="profile-location" name="location" value="Kakinada, Andhra Pradesh" readonly maxlength="120" /></label>
+          <label>Bio<textarea id="profile-bio" name="bio" readonly maxlength="300">AI &amp; ML enthusiast passionate about using technology for a more informed and honest world.</textarea></label>
+          <div><button class="btn btn-primary" type="submit" disabled>Save Changes</button><button class="btn btn-secondary" id="cancel-profile-btn" type="button" disabled>Cancel</button></div>
+        </form>
+        <p id="profile-message" class="profile-message" aria-live="polite"></p>
+      </section>
+      <div class="profile-preferences">
+        <section class="profile-card">
+          <h2>&#9881; Settings &amp; Preferences</h2>
+          <div class="preference-row"><span>&#9728;</span><div><b>Theme</b><small>Choose your preferred theme</small></div><select id="profile-theme" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          <div class="preference-row"><span>&#9993;</span><div><b>Email Notifications</b><small>Store your update preference</small></div><input id="email-notifications" type="checkbox" aria-label="Email notifications" /></div>
+          <div class="preference-row"><span>&#9711;</span><div><b>Save History</b><small>Keep your detection history in this browser</small></div><input id="save-history" type="checkbox" aria-label="Save history" /></div>
+          <div class="preference-row"><span>&#9632;</span><div><b>Data Privacy</b><small>Manage your data and privacy settings</small></div><button class="profile-action-link" id="privacy-toggle" type="button" aria-expanded="false">Details &#8250;</button></div>
+          <p id="privacy-details" class="privacy-details hidden">Saved history is stored by this app on its configured database or local file. Turning off Save History prevents future detections from being added; existing records are not deleted.</p>
+        </section>
+        <section class="profile-card">
+          <h2>&#9783; Account Actions</h2>
+          <div class="preference-row"><span class="danger-icon">&#128273;</span><div><b>Change Password</b><small>Account sign-in is not configured</small></div><button class="profile-action-link" id="password-action" type="button">Details &#8250;</button></div>
+          <div class="preference-row"><span class="danger-icon">&#128465;</span><div><b>Delete Account</b><small>Account sign-in is not configured</small></div><button class="profile-action-link" id="delete-account-action" type="button">Details &#8250;</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

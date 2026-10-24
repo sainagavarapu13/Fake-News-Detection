@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Model Comparison | FactCheck AI{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="section-tag">Training Evaluation</span>
+    <h1>Model Comparison</h1>
+    <p>Test-set scores reported by the latest training run.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    {% if metrics.results %}
+    <div class="module-table-wrap">
+      <table class="module-table">
+        <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1-score</th></tr></thead>
+        <tbody>
+          {% for item in metrics.results %}
+          <tr>
+            <th scope="row">{{ item.model }}{% if item.model == metrics.best_model %}<span class="model-best">Selected</span>{% endif %}</th>
+            <td>{{ '%.2f'|format(item.accuracy * 100) }}%</td><td>{{ '%.2f'|format(item.precision * 100) }}%</td><td>{{ '%.2f'|format(item.recall * 100) }}%</td><td>{{ '%.2f'|format(item.f1_score * 100) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="module-note">The selected model is <strong>{{ metrics.best_model or 'not available' }}</strong>. Scores reflect the saved training evaluation and do not guarantee the accuracy of an individual prediction.</p>
+    {% else %}
+    <div class="empty-state"><h2>Metrics are not available yet</h2><p>Train the models to generate a comparison report.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}About FactCheck AI | News Analysis{% endblock %}
+
+{% block content %}
+<div class="about-page">
+  <div class="about-shell">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-copy">
+        <p class="about-kicker"><span></span> ABOUT / FACTCHECK AI</p>
+        <h1 id="about-title">About <span>FactCheck AI</span></h1>
+        <p class="about-lede">A clearer way to examine the stories in your feed. FactCheck AI analyzes article language with natural language processing and machine learning, then shows the signals behind its prediction.</p>
+        <div class="about-outcomes" aria-label="Prediction labels">
+          <span class="about-outcome about-outcome-real"><i></i> Likely Real</span>
+          <span class="about-outcome-separator">or</span>
+          <span class="about-outcome about-outcome-fake"><i></i> Likely Fake</span>
+        </div>
+      </div>
+      <figure class="about-hero-image">
+        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Printed newspapers arranged for reading" />
+        <figcaption><span>01 / NEWS ANALYSIS</span><strong>Look closer before you share.</strong></figcaption>
+      </figure>
+    </section>
+
+    <section class="about-overview-grid" aria-label="How FactCheck AI works">
+      <article class="about-panel about-objective">
+        <div class="about-panel-heading"><span class="about-icon about-icon-blue" aria-hidden="true">&#9678;</span><h2>Our Objective</h2></div>
+        <p>Help readers examine news content quickly, understand what the model noticed, and make more informed decisions about what to verify.</p>
+        <div class="about-source-note"><span>BUILT FOR</span><strong>Careful reading, not instant verdicts</strong></div>
+      </article>
+
+      <article class="about-panel about-process">
+        <div class="about-panel-heading"><span class="about-icon about-icon-violet" aria-hidden="true">&#9881;</span><h2>How FactCheck AI Works</h2></div>
+        <ol class="about-steps">
+          <li><span class="about-step-icon step-blue">&#9633;</span><b>Article</b></li>
+          <li><span class="about-step-icon step-coral">&#10022;</span><b>Clean text</b></li>
+          <li><span class="about-step-icon step-amber">&#9776;</span><b>NLP</b></li>
+          <li><span class="about-step-icon step-violet">&#9638;</span><b>TF-IDF</b></li>
+          <li><span class="about-step-icon step-green">&#9881;</span><b>ML model</b></li>
+          <li><span class="about-step-icon step-sky">&#10003;</span><b>Prediction</b></li>
+        </ol>
+        <p>Text is cleaned and transformed into numerical features. The selected classifier evaluates those patterns and returns a label with probabilities and supporting analysis.</p>
+      </article>
+
+      <article class="about-panel about-models">
+        <div class="about-panel-heading"><span class="about-icon about-icon-green" aria-hidden="true">&#9883;</span><h2>Machine Learning</h2></div>
+        <p>Several classifiers are evaluated and the strongest saved model is used for predictions.</p>
+        <ul class="about-model-list">
+          <li>Logistic Regression</li>
+          <li>Multinomial Naive Bayes</li>
+          <li>Linear SVM</li>
+        </ul>
+        <span class="about-model-foot">Compared by accuracy, precision, recall and F1</span>
+      </article>
+    </section>
+
+    <section class="about-features-section" aria-labelledby="about-features-title">
+      <div class="about-section-heading"><span class="about-star" aria-hidden="true">&#9733;</span><h2 id="about-features-title">Key Features</h2><span class="about-section-rule"></span></div>
+      <div class="about-features-grid">
+        <article class="about-feature feature-blue"><span aria-hidden="true">&#9633;</span><h3>News Detection</h3><p>Classifies an article as likely real or likely fake.</p></article>
+        <article class="about-feature feature-violet"><span aria-hidden="true">&#9906;</span><h3>NLP Text Analysis</h3><p>Shows sentiment, readability and article statistics.</p></article>
+        <article class="about-feature feature-amber"><span aria-hidden="true">&#9672;</span><h3>Explainable AI</h3><p>Highlights text features that influenced the model.</p></article>
+        <article class="about-feature feature-coral"><span aria-hidden="true">&#9903;</span><h3>Keywords &amp; Entities</h3><p>Finds key terms, names, organizations and dates.</p></article>
+        <article class="about-feature feature-green"><span aria-hidden="true">&#9678;</span><h3>Source Analysis</h3><p>Displays available publisher and article details.</p></article>
+        <article class="about-feature feature-sky"><span aria-hidden="true">&#8635;</span><h3>Prediction History</h3><p>Revisit previous checks and their results.</p></article>
+        <article class="about-feature feature-blue"><span aria-hidden="true">&#9636;</span><h3>Analytics</h3><p>Explore prediction activity and model scores.</p></article>
+        <article class="about-feature feature-coral"><span aria-hidden="true">&#9635;</span><h3>PDF Reports</h3><p>Download a report with the analysis details.</p></article>
+      </div>
+    </section>
+
+    <section class="about-bottom-grid" aria-label="Technology and important information">
+      <article class="about-panel about-technology">
+        <div class="about-panel-heading"><span class="about-icon about-icon-blue" aria-hidden="true">&#9881;</span><h2>Technology Stack</h2></div>
+        <ul class="about-tech-list">
+          <li><b>Py</b><span>Python</span></li>
+          <li><b>Fl</b><span>Flask</span></li>
+          <li><b>sk</b><span>Scikit-learn</span></li>
+          <li><b>N</b><span>NLTK</span></li>
+          <li><b>pd</b><span>Pandas</span></li>
+          <li><b>DB</b><span>MongoDB</span></li>
+          <li><b>JS</b><span>JavaScript</span></li>
+          <li><b>Ch</b><span>Chart.js</span></li>
+        </ul>
+      </article>
+
+      <aside class="about-disclaimer">
+        <div class="about-panel-heading"><span class="about-icon" aria-hidden="true">&#9888;</span><h2>Important Disclaimer</h2></div>
+        <p>FactCheck AI provides a machine-learning classification, not a determination of truth. Predictions can be wrong. Check original reporting and reliable independent sources before sharing a claim.</p>
+      </aside>
+
+      <article class="about-vision">
+        <span class="about-vision-kicker">OUR PRINCIPLE</span>
+        <h2>Analyze smarter.<br />Verify better.<br /><span>Stay informed.</span></h2>
+        <div class="about-vision-mark" aria-hidden="true"><span></span><i></i><b></b></div>
+      </article>
+    </section>
+  </div>
+</div>
+{% endblock %}

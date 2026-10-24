@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Dataset Management | FactCheck AI{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="section-tag">Training Data</span>
+    <h1>Dataset Management</h1>
+    <p>Read-only quality overview of the dataset used to train the classifiers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    {% if error %}
+    <div class="empty-state"><h2>Dataset could not be inspected</h2><p>{{ error }}</p></div>
+    {% elif dataset %}
+    <div class="dataset-summary-grid">
+      <article><span>Records</span><strong>{{ '{:,}'.format(dataset.record_count) }}</strong></article>
+      <article><span>File size</span><strong>{{ dataset.size_mb }} MB</strong></article>
+      <article><span>Missing values</span><strong>{{ '{:,}'.format(dataset.missing_total) }}</strong></article>
+      <article><span>Duplicate articles</span><strong>{{ '{:,}'.format(dataset.duplicate_content) }}</strong></article>
+    </div>
+    <div class="module-table-wrap dataset-table-wrap">
+      <table class="module-table">
+        <caption>Missing values by column</caption>
+        <thead><tr><th scope="col">Column</th><th scope="col">Missing values</th></tr></thead>
+        <tbody>{% for column, count in dataset.missing_by_column.items() %}<tr><th scope="row">{{ column }}</th><td>{{ '{:,}'.format(count) }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div class="dataset-labels">
+      <h2>Class distribution</h2>
+      {% for label, count in dataset.label_distribution.items() %}
+      <div class="dataset-label-row"><span>{{ 'Likely Real' if label == '1' else 'Likely Fake' if label == '0' else 'Label ' ~ label }}</span><strong>{{ '{:,}'.format(count) }}</strong><span class="dataset-label-bar"><i style="width: {{ (count / dataset.record_count * 100) if dataset.record_count else 0 }}%"></i></span></div>
+      {% endfor %}
+      <p class="module-note">Labels {{ 'are valid (0 and 1)' if dataset.valid_labels else 'contain unexpected values' }}. Source file: {{ dataset.file_name }}.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

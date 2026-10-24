@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | History{% endblock %}
+
+{% block content %}
+<section class="history-page container wide">
+  <header class="history-heading">
+    <div>
+      <span class="history-icon" aria-hidden="true">&#8635;</span>
+      <div>
+        <h1>Prediction <span>History</span></h1>
+        <p>{% if current_user %}Account history for {{ current_user.email }}. Earlier guest checks remain separate.{% else %}Guest history. Log in to keep checks under your account.{% endif %}</p>
+      </div>
+    </div>
+    <div class="history-toolbar">
+      <input id="history-search" type="text" placeholder="Search previous checks..." aria-label="Search prediction history" />
+      <select id="history-filter" aria-label="Filter by prediction">
+        <option value="all">All Time</option>
+        <option value="real">Real News</option>
+        <option value="fake">Fake News</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="history-summary">
+    <article><span class="summary-icon blue">&#9633;</span><div><small>Total Checks</small><strong>{{ history|length }}</strong></div><span class="summary-spark">&#8767;&#8767;</span></article>
+    <article><span class="summary-icon green">&#10003;</span><div><small>Real News</small><strong>{{ history|selectattr('prediction', 'equalto', 'REAL')|list|length }}</strong></div></article>
+    <article><span class="summary-icon red">&#10005;</span><div><small>Fake News</small><strong>{{ history|selectattr('prediction', 'equalto', 'FAKE')|list|length }}</strong></div></article>
+    <article><span class="summary-icon violet">&#128197;</span><div><small>Last Checked</small><strong>{{ history[0].timestamp[:10] if history and history[0].timestamp else 'No checks yet' }}</strong></div></article>
+  </div>
+
+  <div class="history-table-panel">
+    <div class="history-toolbar"><a class="btn btn-primary" href="/check">+ New Check</a></div>
+    <div class="history-table-wrap">
+      <table class="history-table">
+        <thead><tr><th>#</th><th>Text/Title Preview</th><th>Result</th><th>Confidence</th><th>Date &amp; Time</th><th>Type</th><th>Actions</th></tr></thead>
+        <tbody id="history-list">
+          {% if history %}
+            {% for item in history %}
+            <tr class="history-item">
+              <td>{{ loop.index }}.</td>
+              <td class="history-news">{{ item.news[:75] }}{% if item.news|length > 75 %}...{% endif %}</td>
+              <td><span class="history-result badge {% if item.prediction == 'REAL' %}real{% else %}fake{% endif %}">{{ item.prediction|title }}</span></td>
+              <td><span class="confidence-track"><i style="width: {{ item.confidence }}%"></i></span> {{ item.confidence }}%</td>
+              <td>{{ item.timestamp[:10] if item.timestamp else 'N/A' }}</td>
+              <td><span class="history-type">&#9633; Text</span></td>
+              <td><a class="history-action" href="/result" aria-label="View prediction">&#9673;</a></td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="7" class="empty-state">No predictions yet. Check your first article.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+    <div id="history-empty-state" class="empty-state hidden"><p>No predictions match your current filters.</p></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | Home{% endblock %}
+
+{% block content %}
+<section class="hero factlens-home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="home-eyebrow">WELCOME TO FACTCHECK AI</span>
+      <h1>Detect Fake News<br />with <span>AI</span></h1>
+      <p>
+        Analyze news articles, headlines, or text using Machine Learning and NLP to identify whether they are Real or Fake.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/check">Try Detection <span aria-hidden="true">&#8594;</span></a>
+        <a class="btn btn-secondary" href="#how-it-works">Learn More <span aria-hidden="true">&#9432;</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual home-news-art" aria-label="News article checked for credibility">
+      <div class="back-paper"><span>BREAKING</span><i></i><i></i><i></i></div>
+      <div class="front-paper">
+        <strong>NEWS</strong><span class="paper-image"></span><i></i><i></i><i></i>
+      </div>
+      <span class="verdict verdict-fake"><b aria-hidden="true">&#10005;</b> FAKE?</span>
+      <span class="verdict verdict-real"><b aria-hidden="true">&#10003;</b> REAL?</span>
+      <span class="art-magnifier" aria-hidden="true"></span>
+      <span class="home-plant" aria-hidden="true"><i></i><i></i><b></b></span>
+    </div>
+  </div>
+</section>
+
+<section class="home-features container" aria-label="FactCheck AI features">
+  <article><span class="feature-symbol blue" aria-hidden="true">&#9889;</span><div><h2>Fast &amp; Accurate</h2><p>ML-based detection<br />with high precision</p></div></article>
+  <article><span class="feature-symbol violet" aria-hidden="true">&#9638;</span><div><h2>NLP Powered</h2><p>Understand the<br />context of news</p></div></article>
+  <article><span class="feature-symbol orange" aria-hidden="true">&#9671;</span><div><h2>Stay Informed</h2><p>Get reliable and<br />credible information</p></div></article>
+  <article><span class="feature-symbol green" aria-hidden="true">&#9636;</span><div><h2>User Friendly</h2><p>Simple and intuitive<br />interface</p></div></article>
+</section>
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">How It Works</span>
+      <h2>From article to decision</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-index">01</span>
+        <h3>Enter News</h3>
+        <p>Paste an article or headline into the checker.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-index">02</span>
+        <h3>Text Preprocessing</h3>
+        <p>Lowercasing, tokenization, stopword removal, and lemmatization happen automatically.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-index">03</span>
+        <h3>TF-IDF</h3>
+        <p>Key terms are converted into feature vectors for pattern analysis.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-index">04</span>
+        <h3>Machine Learning</h3>
+        <p>The trained model analyzes the patterns learned from the dataset.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-index">05</span>
+        <h3>Prediction</h3>
+        <p>The model assigns a likely fake or real label with class probabilities.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-index">06</span>
+        <h3>Result</h3>
+        <p>Users receive a clear prediction and model confidence with explanation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt-bg">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Machine Learning Pipeline</span>
+      <h2>How the model learns</h2>
+    </div>
+    <div class="pipeline-grid">
+      <div class="pipeline-card">
+        <h3>1. Data Validation</h3>
+        <p>Checks the dataset and labels before training.</p>
+      </div>
+      <div class="pipeline-card">
+        <h3>2. Preprocessing</h3>
+        <p>Removes noise and normalizes text to a consistent format.</p>
+      </div>
+      <div class="pipeline-card">
+        <h3>3. TF-IDF</h3>
+        <p>Converts text into numeric features weighted by term importance.</p>
+      </div>
+      <div class="pipeline-card">
+        <h3>4. Model Training</h3>
+        <p>Trains several machine learning models and compares performance.</p>
+      </div>
+      <div class="pipeline-card">
+        <h3>5. Model Selection</h3>
+        <p>Chooses the best model using F1 score and evaluation metrics.</p>
+      </div>
+      <div class="pipeline-card">
+        <h3>6. Prediction</h3>
+        <p>Applies the trained model to new article inputs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Features</span>
+      <h2>Built for practical analysis</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>NLP Powered</h3><p>Advanced preprocessing for cleaner feature extraction.</p></div>
+      <div class="feature-card"><h3>Machine Learning</h3><p>Uses real trained classifiers learned from the dataset.</p></div>
+      <div class="feature-card"><h3>Fast Analysis</h3><p>Quickly classifies article text in a simple web interface.</p></div>
+      <div class="feature-card"><h3>Model Confidence</h3><p>Shows a probability-based confidence score.</p></div>
+      <div class="feature-card"><h3>Prediction History</h3><p>Stores and reviews previous predictions in MongoDB.</p></div>
+      <div class="feature-card"><h3>Performance Dashboard</h3><p>Displays metrics and model comparison results.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt-bg">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Technology Stack</span>
+      <h2>Student-friendly and practical</h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">Python</div>
+      <div class="tech-card">Flask</div>
+      <div class="tech-card">NLTK</div>
+      <div class="tech-card">TF-IDF</div>
+      <div class="tech-card">Scikit-learn</div>
+      <div class="tech-card">MongoDB</div>
+      <div class="tech-card">Joblib</div>
+      <div class="tech-card">Chart.js</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Limitations</span>
+      <h2>Important to understand</h2>
+    </div>
+    <ul class="limitations-list">
+      <li>The model depends on the training dataset.</li>
+      <li>Dataset bias can affect predictions.</li>
+      <li>Text classification does not independently establish factual truth.</li>
+      <li>New misinformation may differ from training examples.</li>
+      <li>Model confidence is not factual certainty.</li>
+      <li>External fact-checking may still be required.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-box">
+    <div>
+      <span class="section-tag">Ready to test?</span>
+      <h2>Analyze a news article today.</h2>
+    </div>
+    <a class="btn btn-primary" href="/check">Check News</a>
+  </div>
+</section>
+{% endblock %}

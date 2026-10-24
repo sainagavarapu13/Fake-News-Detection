@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | Detect{% endblock %}
+
+{% block content %}
+<section class="detect-page">
+  <div class="detect-side detect-side-left" aria-hidden="true"><div class="side-news-paper"><b>NEWS</b><i></i><i></i><i></i><span class="side-magnifier"></span></div><p>“Not everything<br />you read online<br />is true.”</p></div>
+  <div class="detect-content">
+    <header class="detect-heading">
+      <h1>Check a <span>News Article</span></h1>
+      <p>Paste the full article below. At least {{ min_article_words }} words are required for a reliable classification.</p>
+    </header>
+    <div class="detect-panel">
+      <form id="prediction-form" novalidate>
+        <div class="input-tabs" role="group" aria-label="Input type">
+          <button type="button" class="selected" data-input-mode="text" aria-pressed="true">&#9633; Text Input</button>
+          <button type="button" data-input-mode="url" aria-pressed="false">&#128279; URL Input</button>
+          <button type="button" data-input-mode="file" aria-pressed="false">&#8593; File Upload</button>
+        </div>
+        <div id="url-input-panel" class="input-mode-panel hidden">
+          <label for="news-url">Article URL</label>
+          <div class="url-input-row"><input id="news-url" type="url" placeholder="https://example.com/news/article" autocomplete="url" /><button type="button" class="btn btn-secondary" id="extract-url-btn">Load Article</button></div>
+        </div>
+        <div id="file-input-panel" class="input-mode-panel hidden">
+          <label for="news-file">Upload a text, Markdown, or HTML file</label>
+          <input id="news-file" type="file" accept=".txt,.md,.html,.htm,text/plain,text/markdown,text/html" />
+          <span id="file-status" aria-live="polite">Maximum file size: 1 MB</span>
+        </div>
+        <div class="field-group">
+          <label class="visually-hidden" for="news-input">News article</label>
+          <textarea id="news-input" name="news" data-min-words="{{ min_article_words }}" placeholder="Paste the complete news article here..." maxlength="20000" rows="7" aria-label="News article input"></textarea>
+          <div class="field-row">
+            <span id="char-counter">0 / 20000</span>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <div id="validation-message" class="validation-message" aria-live="polite"></div>
+
+        <div class="loading-panel hidden" id="loading-panel" aria-live="polite">
+          <div class="loader"></div>
+          <div>
+            <strong>Analyzing your news...</strong>
+            <div class="loading-steps">
+              <span>Cleaning text</span>
+              <span>Extracting features</span>
+              <span>Running ML model</span>
+              <span>Generating result</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">&#9906; Detect News</button>
+      </form>
+    </div>
+    <section class="detect-examples" aria-label="Example articles">
+      <h2>Try an example:</h2>
+      <div><article><b>Real News Example</b><p>The Indian government announced a new renewable energy policy to...</p></article><article><b>Fake News Example</b><p>Scientists have discovered a new planet that will be visible to the naked eye...</p></article><article><b>Random Example</b><p>Chocolate can improve memory and boost brain power, says study...</p></article></div>
+    </section>
+  </div>
+  <div class="detect-side detect-side-right" aria-hidden="true"><span class="side-verdict fake">&#10005; FAKE?</span><span class="side-verdict real">&#10003; REAL?</span><span class="side-plant"><i></i><i></i><i></i><b></b></span></div>
+</section>
+
+<section class="section result-section hidden" id="result-section">
+  <div class="container narrow">
+    <div class="result-card" id="result-card">
+      <div class="result-header">
+        <span class="result-label">Prediction</span>
+        <h2 id="result-prediction">LIKELY REAL</h2>
+      </div>
+
+      <div class="result-stats">
+        <div>
+          <span>Confidence</span>
+          <strong id="result-confidence">0%</strong>
+        </div>
+        <div>
+          <span>Fake Probability</span>
+          <strong id="result-fake">0%</strong>
+        </div>
+        <div>
+          <span>Real Probability</span>
+          <strong id="result-real">0%</strong>
+        </div>
+      </div>
+
+      <div class="progress-group">
+        <div class="progress-label-row">
+          <span>Fake Probability</span>
+          <span id="progress-fake-text">0%</span>
+        </div>
+        <div class="progress-bar"><span id="progress-fake" class="fake-progress"></span></div>
+      </div>
+
+      <div class="progress-group">
+        <div class="progress-label-row">
+          <span>Real Probability</span>
+          <span id="progress-real-text">0%</span>
+        </div>
+        <div class="progress-bar"><span id="progress-real" class="real-progress"></span></div>
+      </div>
+
+      <div class="explanation-box" id="explanation">
+        <h3>Why this result?</h3>
+        <p id="explanation-copy">
+          The model classified this article based on statistical text patterns learned from the labelled training dataset.
+        </p>
+        <ul id="feature-list" class="feature-importance-list"></ul>
+      </div>
+
+      <section class="result-module" id="source-details">
+        <h3>News Source Analysis</h3>
+        <dl class="source-detail-list">
+          <div><dt>Title</dt><dd id="source-title">Not provided</dd></div>
+          <div><dt>Publisher</dt><dd id="source-publisher">Not provided</dd></div>
+          <div><dt>Author</dt><dd id="source-author">Not provided</dd></div>
+          <div><dt>Published</dt><dd id="source-published">Not provided</dd></div>
+          <div><dt>URL</dt><dd id="source-url">Text input</dd></div>
+        </dl>
+      </section>
+
+      <section class="result-module" id="analysis-details">
+        <h3>NLP Text Analysis</h3>
+        <div class="analysis-stat-grid">
+          <div><span>Words</span><strong id="analysis-word-count">0</strong></div>
+          <div><span>Characters</span><strong id="analysis-character-count">0</strong></div>
+          <div><span>Sentences</span><strong id="analysis-sentence-count">0</strong></div>
+          <div><span>Paragraphs</span><strong id="analysis-paragraph-count">0</strong></div>
+          <div><span>Avg. sentence</span><strong id="analysis-average-sentence">0</strong></div>
+          <div><span>Reading time</span><strong id="analysis-read-time">0 min</strong></div>
+          <div><span>Sentiment</span><strong id="analysis-sentiment">Unknown</strong></div>
+          <div><span>Flesch score</span><strong id="analysis-readability">N/A</strong></div>
+        </div>
+        <div class="analysis-columns">
+          <div><h4>Keywords</h4><ul id="keyword-list" class="analysis-list"></ul></div>
+          <div class="entity-groups">
+            <h4>Named entities</h4>
+            <div class="entity-group-grid">
+              <div><h5>People</h5><ul id="entity-people" class="analysis-list"></ul></div>
+              <div><h5>Organizations</h5><ul id="entity-organizations" class="analysis-list"></ul></div>
+              <div><h5>Locations</h5><ul id="entity-locations" class="analysis-list"></ul></div>
+              <div><h5>Dates</h5><ul id="entity-dates" class="analysis-list"></ul></div>
+            </div>
+          </div>
+        </div>
+        <p class="module-note" id="entity-method-note"></p>
+        <div class="sentiment-breakdown" aria-label="Sentence sentiment distribution">
+          <div><span>Positive</span><strong id="sentiment-positive-value">0%</strong><span class="sentiment-track"><i id="sentiment-positive-bar"></i></span></div>
+          <div><span>Neutral</span><strong id="sentiment-neutral-value">0%</strong><span class="sentiment-track"><i id="sentiment-neutral-bar"></i></span></div>
+          <div><span>Negative</span><strong id="sentiment-negative-value">0%</strong><span class="sentiment-track"><i id="sentiment-negative-bar"></i></span></div>
+        </div>
+      </section>
+
+      <section class="result-module" id="language-detection">
+        <h3>Language Detection</h3>
+        <p id="language-result">Language analysis appears with the prediction.</p>
+      </section>
+
+      <section class="result-module" id="summary-tools">
+        <h3>AI News Summarizer</h3>
+        <p class="module-note">Extractive summary based on recurring article terms; generated sentences are taken from the supplied text.</p>
+        <button type="button" id="summarize-btn" class="btn btn-secondary">Generate Summary</button>
+        <p id="summary-result" class="summary-result" aria-live="polite"></p>
+      </section>
+
+      <div class="result-module" id="report-actions">
+        <button type="button" id="download-report-btn" class="btn btn-secondary">Download PDF Report</button>
+      </div>
+
+      <div class="disclaimer-box">
+        <p>
+          Important: This prediction is generated from patterns learned by the machine learning model. It does not independently verify the factual accuracy of the article and should not replace professional fact-checking.
+        </p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="another-btn" class="btn btn-secondary">Check Another News</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/check_news.js') }}"></script>
+{% endblock %}

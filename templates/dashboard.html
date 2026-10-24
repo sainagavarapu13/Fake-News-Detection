@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}FactCheck AI - AI-Powered Fake News Detection System | Dashboard{% endblock %}
+{% block body_class %}dashboard-mode{% endblock %}
+
+{% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-app">
+  <header class="dashboard-topbar">
+    <a class="dashboard-brand" href="/" aria-label="FactCheck AI home">
+      <span class="dashboard-brand-mark" aria-hidden="true"><span></span></span>
+      <span>FactCheck AI</span>
+    </a>
+    <nav class="dashboard-topnav" aria-label="Main navigation">
+      <a href="/">Home</a><a href="/check">Check News</a><a href="/history">History</a>
+      <a class="active" href="/dashboard" aria-current="page">Analytics</a><a href="/about">About</a><a href="/profile">Profile</a>
+    </nav>
+    <div class="dashboard-header-actions">
+      <a class="dashboard-top-action" href="/check"><span aria-hidden="true">+</span> New check</a>
+      {% if current_user %}
+      <a class="dashboard-account-link" href="/profile">{{ current_user.name }}</a>
+      <form class="dashboard-logout" action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button type="submit">Log Out</button></form>
+      {% else %}
+      <a class="dashboard-account-link" href="{{ url_for('login_page') }}">Log In</a>
+      <a class="dashboard-account-link dashboard-signup-link" href="{{ url_for('signup_page') }}">Sign Up</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="dashboard-workspace">
+    <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+      <span class="dashboard-side-label">Workspace</span>
+      <nav class="dashboard-sidenav">
+        <a class="active" href="/dashboard"><span class="side-glyph" aria-hidden="true">01</span>Dashboard</a>
+        <a href="/check"><span class="side-glyph" aria-hidden="true">02</span>Detect news</a>
+        <a href="/history"><span class="side-glyph" aria-hidden="true">03</span>History</a>
+        <a href="/dashboard"><span class="side-glyph" aria-hidden="true">04</span>Analytics</a>
+        <a href="/about"><span class="side-glyph" aria-hidden="true">05</span>About</a>
+        <a href="/models"><span class="side-glyph" aria-hidden="true">06</span>Models</a>
+        <a href="/dataset"><span class="side-glyph" aria-hidden="true">07</span>Dataset</a>
+      </nav>
+      <div class="dashboard-sidebar-note"><span class="note-symbol" aria-hidden="true">FC</span><p>“Not everything<br />you read online<br />is true.”</p><span class="note-caption">FactCheck AI / News analysis</span></div>
+    </aside>
+
+    <main class="dashboard-content">
+      <section class="dashboard-stat-grid" aria-label="Prediction summary">
+        <article class="dashboard-stat stat-total"><span class="stat-symbol" aria-hidden="true">A</span><div><span class="stat-label">Articles checked</span><strong>{{ dashboard_data.application_stats.total_predictions }}</strong></div><span class="stat-foot">All time</span></article>
+        <article class="dashboard-stat stat-real"><span class="stat-symbol" aria-hidden="true">R</span><div><span class="stat-label">Real news</span><strong>{{ dashboard_data.application_stats.real_predictions }}</strong></div><span class="stat-foot">{{ '%.0f'|format((dashboard_data.application_stats.real_predictions / dashboard_data.application_stats.total_predictions * 100) if dashboard_data.application_stats.total_predictions else 0) }}%</span></article>
+        <article class="dashboard-stat stat-fake"><span class="stat-symbol" aria-hidden="true">!</span><div><span class="stat-label">Fake news</span><strong>{{ dashboard_data.application_stats.fake_predictions }}</strong></div><span class="stat-foot">{{ '%.0f'|format((dashboard_data.application_stats.fake_predictions / dashboard_data.application_stats.total_predictions * 100) if dashboard_data.application_stats.total_predictions else 0) }}%</span></article>
+        <article class="dashboard-stat stat-confidence"><span class="stat-symbol" aria-hidden="true">%</span><div><span class="stat-label">Avg. confidence</span><strong>{{ dashboard_data.application_stats.average_confidence }}<small>%</small></strong></div><span class="stat-foot">Prediction score</span></article>
+      </section>
+
+      <section class="dashboard-chart-grid" aria-label="Analytics charts">
+        <article class="dashboard-widget widget-distribution">
+          <div class="widget-heading"><div><span class="widget-kicker">Activity</span><h2>Prediction distribution</h2></div><span class="widget-period">All time</span></div>
+          <div class="distribution-layout"><div class="dashboard-chart-wrap distribution-chart-wrap"><canvas id="predictionChart" aria-label="Prediction distribution chart"></canvas></div><div class="distribution-legend"><div><span class="legend-dot real-dot"></span><span>Real news<strong>{{ dashboard_data.application_stats.real_predictions }}</strong></span></div><div><span class="legend-dot fake-dot"></span><span>Fake news<strong>{{ dashboard_data.application_stats.fake_predictions }}</strong></span></div></div></div>
+        </article>
+        <article class="dashboard-widget widget-models">
+          <div class="widget-heading"><div><span class="widget-kicker">Evaluation</span><h2>Model comparison</h2></div><span class="widget-period">Test scores</span></div>
+          <div class="dashboard-chart-wrap model-chart-wrap"><canvas id="modelChart" aria-label="Model comparison chart"></canvas></div>
+        </article>
+        <article class="dashboard-widget widget-performance">
+          <div class="widget-heading"><div><span class="widget-kicker">Selected model</span><h2>Performance</h2></div></div>
+          <div class="dashboard-chart-wrap performance-chart-wrap"><canvas id="performanceChart" aria-label="Selected model performance chart"></canvas></div>
+          <p class="performance-caption">{{ dashboard_data.metrics.best_model or 'Model metrics unavailable' }}</p>
+        </article>
+      </section>
+
+      <section class="dashboard-insight-grid" aria-label="Prediction insights">
+        <article class="dashboard-widget insight-widget insight-trend">
+          <div class="widget-heading"><div><span class="widget-kicker">Last seven days</span><h2>Prediction trends</h2></div></div>
+          <div class="dashboard-chart-wrap insight-chart-wrap"><canvas id="predictionTrendChart" aria-label="Real and fake prediction counts over the last seven days"></canvas></div>
+        </article>
+        <article class="dashboard-widget insight-widget">
+          <div class="widget-heading"><div><span class="widget-kicker">All saved predictions</span><h2>Confidence distribution</h2></div></div>
+          <div class="dashboard-chart-wrap insight-chart-wrap"><canvas id="confidenceChart" aria-label="Prediction counts grouped by confidence range"></canvas></div>
+        </article>
+        <article class="dashboard-widget insight-widget">
+          <div class="widget-heading"><div><span class="widget-kicker">Across checked articles</span><h2>Top keywords</h2></div></div>
+          <div class="dashboard-chart-wrap insight-chart-wrap"><canvas id="keywordChart" aria-label="Most frequent keywords in checked articles"></canvas></div>
+        </article>
+        <article class="dashboard-widget insight-widget">
+          <div class="widget-heading"><div><span class="widget-kicker">Explainable AI</span><h2>Feature importance</h2></div></div>
+          <div class="dashboard-chart-wrap insight-chart-wrap"><canvas id="featureImportanceChart" aria-label="Average feature impact supporting or opposing predictions"></canvas></div>
+          <p class="insight-caption">Aggregated from the terms exposed by individual predictions; this is not a global model explanation.</p>
+        </article>
+      </section>
+
+      <section class="dashboard-lower-grid">
+        <article class="dashboard-widget recent-widget">
+          <div class="widget-heading"><div><span class="widget-kicker">Latest activity</span><h2>Recent predictions</h2></div><a class="widget-link" href="/history">View all <span aria-hidden="true">&#8594;</span></a></div>
+          {% if recent_history %}
+          <div class="recent-table-wrap"><table class="recent-table">
+            <thead><tr><th scope="col">#</th><th scope="col">Article preview</th><th scope="col">Result</th><th scope="col">Confidence</th><th scope="col">Date</th></tr></thead>
+            <tbody>{% for item in recent_history %}<tr><td class="row-number">{{ loop.index }}</td><td class="article-preview">{{ item.news[:72] }}{% if item.news|length > 72 %}...{% endif %}</td><td><span class="result-chip {% if item.prediction == 'REAL' %}chip-real{% else %}chip-fake{% endif %}">{{ item.prediction|title }}</span></td><td class="confidence-value">{{ item.confidence }}%</td><td class="date-value">{{ item.timestamp[:10] if item.timestamp else 'N/A' }}</td></tr>{% endfor %}</tbody>
+          </table></div>
+          {% else %}<div class="dashboard-empty-state"><span class="empty-state-mark" aria-hidden="true">+</span><p>No detections yet</p><a href="/check">Analyze your first article</a></div>{% endif %}
+        </article>
+        <article class="dashboard-widget matrix-widget">
+          <div class="widget-heading"><div><span class="widget-kicker">Training evaluation</span><h2>Confusion matrix</h2></div></div>
+          <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion matrix from model evaluation" class="dashboard-matrix-image" />
+          <p class="matrix-caption">Actual and predicted labels from model evaluation.</p>
+        </article>
+      </section>
+      <footer class="dashboard-footer"><span>FactCheck AI / Model insights</span><span>Predictions are statistical estimates, not fact-checking verdicts.</span></footer>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>window.dashboardData = {{ dashboard_data | tojson | safe }};</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

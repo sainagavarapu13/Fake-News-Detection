@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Modules | FactCheck AI{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="section-tag">FactCheck AI Workspace</span>
+    <h1>All Modules</h1>
+    <p>Analysis, model insights, account tools, and reporting in one place.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container module-grid">
+    {% for number, name, description, href in modules %}
+    <a class="feature-card module-card" href="{{ href }}">
+      <span class="module-number">{{ number }}</span>
+      <div><h2>{{ name }}</h2><p>{{ description }}</p></div>
+      <span class="module-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
