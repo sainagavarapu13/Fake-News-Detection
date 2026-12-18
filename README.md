@@ -2,7 +2,7 @@
 
 FactCheck AI is a full-stack fake news detection web application that uses NLP preprocessing, TF-IDF vectorization, and machine learning to classify a news article as likely fake or real.
 
-## Project Overview
+## Project Overview 
 
 The app allows a user to paste a headline or article, preprocesses the text, transforms it using TF-IDF, and predicts the class using a trained model. The result includes the predicted label, class probabilities, and the confidence score produced by the trained model.
 
